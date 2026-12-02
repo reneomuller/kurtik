@@ -31,8 +31,8 @@ export function PadelDoor() {
         </h2>
         {done ? (
           <p role="status" className="mt-1 text-green-mid">
-            Děkujeme, zatím zjišťujeme zájem. Padel ještě nenabízíme; podle počtu zájemců se
-            rozhodneme, jestli ho přidáme.
+            Děkujeme. Padel zatím nenabízíme, teprve zjišťujeme zájem. Podle počtu zájemců se rozhodneme,
+            jestli ho přidáme.
           </p>
         ) : (
           <p className="mt-1 text-sm text-muted">Stačí jedno klepnutí, nic dalšího od vás nechceme.</p>

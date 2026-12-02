@@ -187,18 +187,18 @@
 .zive-row,
 .zive-row-leader {
   display: grid;
-  grid-template-columns: 300px repeat(4, minmax(150px, 1fr)) 200px;
-  column-gap: 26px;
+  grid-template-columns: 262px repeat(4, minmax(118px, 1fr)) 176px 150px;
+  column-gap: 22px;
   align-items: center;
-  min-width: 1150px;
+  min-width: 1180px;
 }
 
 .zive-funnel-head {
   align-items: end;
   padding: 10px 14px 12px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -244,7 +244,7 @@
 .zive-channel-name {
   flex-basis: 100%;
   font-family: var(--display);
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 700;
   line-height: 1.05;
 }
@@ -264,6 +264,30 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+}
+
+.zive-head-interest {
+  padding-left: 18px;
+  border-left: 2px dashed var(--rule);
+}
+
+.zive-interest {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding-left: 18px;
+  border-left: 2px dashed var(--rule);
+}
+
+.zive-interest-value {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--warn-ink);
+  font-variant-numeric: tabular-nums;
+  animation: zive-pop 700ms ease-out;
 }
 
 .zive-cell,
@@ -558,7 +582,8 @@
   .zive-dot,
   .zive-dot-warn,
   .zive-number,
-  .zive-conversion-value {
+  .zive-conversion-value,
+  .zive-interest-value {
     animation: none;
   }
   .zive-bar {

@@ -241,6 +241,7 @@ export function FunnelBoard({
                 </span>
               ))}
               <span>Konverze</span>
+              <span className="zive-head-interest">Zájem o padel</span>
             </div>
 
             {shown.map((channel) => {
@@ -279,6 +280,16 @@ export function FunnelBoard({
                     </span>
                     <span className="zive-share">
                       {channel.interval ? `nejspíš ${percentRange(channel.interval)}` : "zatím bez návštěv"}
+                    </span>
+                  </div>
+                  <div className="zive-interest">
+                    <span className="zive-interest-value" key={channel.interest}>
+                      {channel.interest}
+                    </span>
+                    <span className="zive-share">
+                      {channel.steps.navsteva > 0
+                        ? `${percent(Math.min(1, channel.interest / channel.steps.navsteva))} návštěv`
+                        : "\u00a0"}
                     </span>
                   </div>
                 </div>
