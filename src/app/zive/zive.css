@@ -43,6 +43,22 @@
   line-height: 1.35;
 }
 
+/* Fit-to-screen mode (set by funnel-board.tsx on landscape screens): fixed 1080 logical px high,
+   scaled down from the top-left corner; the screen behind it never scrolls. */
+.zive-screen:has(> .zive-fit) {
+  overflow: hidden;
+}
+
+.zive-screen:has(> .zive-board[data-theme="dark"]) {
+  background: #0d1310;
+}
+
+.zive-fit {
+  min-height: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+
 .zive-board[data-theme="dark"] {
   --ground: #0d1310;
   --surface: #151e19;
@@ -623,38 +639,39 @@
   }
 }
 
-/* Not a phone page, but it must not break on a laptop or a phone. */
+/* Narrow or portrait screens (phones, small windows): normal scrolling layout.
+   Landscape screens use the fit-to-screen mode instead, so these rules skip .zive-fit. */
 @media (max-width: 1400px) {
-  .zive-board {
+  .zive-board:not(.zive-fit) {
     padding: 24px 20px;
   }
-  .zive-headline {
+  .zive-board:not(.zive-fit) .zive-headline {
     font-size: 52px;
   }
-  .zive-main,
-  .zive-cards {
+  .zive-board:not(.zive-fit) .zive-main,
+  .zive-board:not(.zive-fit) .zive-cards {
     grid-template-columns: minmax(0, 1fr);
   }
-  .zive-qr-grid {
+  .zive-board:not(.zive-fit) .zive-qr-grid {
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   }
 }
 
 @media (max-width: 700px) {
-  .zive-top,
-  .zive-footer {
+  .zive-board:not(.zive-fit) .zive-top,
+  .zive-board:not(.zive-fit) .zive-footer {
     flex-direction: column;
     align-items: flex-start;
   }
-  .zive-status {
+  .zive-board:not(.zive-fit) .zive-status {
     align-items: flex-start;
     text-align: left;
     white-space: normal;
   }
-  .zive-headline {
+  .zive-board:not(.zive-fit) .zive-headline {
     font-size: 40px;
   }
-  .zive-subline {
+  .zive-board:not(.zive-fit) .zive-subline {
     font-size: 20px;
   }
 }

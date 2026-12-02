@@ -1,14 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import {
-  FUNNEL_STEPS,
-  INTEREST_STEP,
-  channelName,
-  type FunnelStep,
-  type Step,
-} from "@/lib/channels";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { FUNNEL_STEPS, INTEREST_STEP, channelName, type FunnelStep, type Step } from "@/lib/channels";
 
 export type QrChannel = { id: string; name: string; url: string; label: string; svg: string };
 
@@ -30,6 +24,30 @@ type ChannelStats = {
 };
 
 const REFRESH_MS = 2000;
+
+// The board is designed for 1920 × 1080. On any landscape screen (a 1280 × 720 projector, a laptop,
+// the deck's iframe) it is laid out at that size and scaled to fit, so nothing falls below the fold
+// and everything keeps its proportions. Phones and narrow windows get the normal scrolling layout.
+const DESIGN_WIDTH = 1920;
+const DESIGN_HEIGHT = 1080;
+
+function subscribeToResize(onChange: () => void) {
+  window.addEventListener("resize", onChange);
+  return () => window.removeEventListener("resize", onChange);
+}
+
+function viewportKey(): string {
+  return `${window.innerWidth}x${window.innerHeight}`;
+}
+
+type Fit = { scale: number; width: number; top: number };
+
+function fitFor(key: string): Fit | null {
+  const [width, height] = key.split("x").map(Number);
+  if (!width || !height || width < 1000 || width < height * 1.2) return null;
+  const scale = Math.min(width / DESIGN_WIDTH, height / DESIGN_HEIGHT);
+  return { scale, width: width / scale, top: (height - DESIGN_HEIGHT * scale) / 2 };
+}
 
 const percentFormat = new Intl.NumberFormat("cs-CZ", { style: "percent", maximumFractionDigits: 0 });
 const timeFormat = new Intl.DateTimeFormat("cs-CZ", {
@@ -130,6 +148,7 @@ export function FunnelBoard({
   dark: boolean;
 }) {
   const router = useRouter();
+  const fit = fitFor(useSyncExternalStore(subscribeToResize, viewportKey, () => ""));
   const [data, setData] = useState<FunnelResponse | null>(null);
   const [offline, setOffline] = useState(false);
   const [bigQr, setBigQr] = useState(startWithQr);
@@ -212,9 +231,18 @@ export function FunnelBoard({
 
   return (
     <div
-      className="zive-board"
+      className={fit ? "zive-board zive-fit" : "zive-board"}
       data-theme={dark ? "dark" : "light"}
       data-size={shown.length > 4 ? "many" : undefined}
+      style={
+        fit
+          ? {
+              width: fit.width,
+              height: DESIGN_HEIGHT,
+              transform: `translateY(${fit.top}px) scale(${fit.scale})`,
+            }
+          : undefined
+      }
     >
       <header className="zive-top">
         <div>
