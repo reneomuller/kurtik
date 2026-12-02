@@ -71,7 +71,7 @@ async function LiveContent({ searchParams }: { searchParams: SearchParams }) {
         label: `${host}${path}`,
         svg: await QRCode.toString(url, {
           type: "svg",
-          margin: 0,
+          margin: 4, // white quiet zone of 4 modules (QR standard), part of the SVG itself
           errorCorrectionLevel: "M",
           color: { dark: "#15211B", light: "#FFFFFF" },
         }),

@@ -431,12 +431,16 @@
 .zive-qr-card,
 .zive-qr-big-card {
   margin: 0;
-  padding: 14px;
+  padding: 4px 4px 12px;
   border-radius: 16px;
   background: #ffffff;
   border: 1px solid #d5ded7;
   color: #15211b;
   text-align: center;
+}
+
+.zive-qr {
+  background: #ffffff;
 }
 
 .zive-qr svg {
@@ -447,7 +451,7 @@
 
 .zive-qr-name {
   display: block;
-  margin-top: 10px;
+  margin-top: 0;
   font-family: var(--display);
   font-size: 22px;
   font-weight: 700;
@@ -545,13 +549,13 @@
 }
 
 .zive-qr-big-card {
-  padding: 22px;
+  padding: 6px 6px 20px;
   border-radius: 24px;
 }
 
 .zive-qr-big-name {
   display: block;
-  margin-top: 16px;
+  margin-top: 4px;
   font-family: var(--display);
   font-size: 38px;
   font-weight: 800;
@@ -598,7 +602,7 @@
 }
 
 .zive-board[data-size="many"] .zive-qr-card {
-  padding: 8px;
+  padding: 2px 2px 8px;
 }
 
 .zive-board[data-size="many"] .zive-qr-name {
