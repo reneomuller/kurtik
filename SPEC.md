@@ -35,6 +35,21 @@ Jedna tabulka `kurtik_bookings` v Supabase: kurt (1–3), datum, čas začátku,
 | Správa pro klub | `/sprava` pod PINem (ukázkové zabezpečení): dnešní obsazenost kurtů bez jmen; jména a e-maily vidí jen správce v Supabase |
 | Dvě rezervace na stejný termín | platí rezervace, která přišla první; druhý hráč uvidí „Tento termín si právě zarezervoval někdo jiný. Vyberte si prosím jiný.“ a tlačítko „Zpět na výběr termínů“ (rozhodla třída v kroku P3) |
 
+## Blok 5: odkud hráči přišli (měření kanálů)
+Otázka pro hodinu 3. 12. 2026: který kanál přivede hráče, kteří si opravdu zarezervují? Třída se rozdělí po řadách na kanály, každý otevře Kurtík přes QR svého kanálu a na projektoru běží trychtýř po kanálech.
+
+| Téma | Rozhodnutí |
+|---|---|
+| Odkaz kanálu | `/?k=tiktok&r=blok5`: `k` = kanál, `r` = běh pokusu. Funguje i standardní `utm_source` (kanál), `utm_campaign` (běh) a `utm_medium` (uloží se) |
+| Kanály s QR | TikTok (`tiktok`), Instagram (`instagram`), Plakát v klubu (`plakat`), Doporučení od kamaráda (`kamarad`); seznam je v `src/lib/channels.ts` |
+| Bez kanálu v odkazu | kanál `primo` a běh `web`, takže náhodní návštěvníci se s hodinou nemíchají |
+| Kroky trychtýře | `navsteva` (úvodní stránka), `vyber_terminu` (klepnutí na volný termín), `formular` (stránka s formulářem), `rezervace` (potvrzení) |
+| Falešné dveře | tlačítko „Chcete Kurtík i na padel? 👉 Dejte vědět“ na úvodní stránce a na potvrzení; jen započítá `zajem_padel` a odpoví „Děkujeme, zatím zjišťujeme zájem…“ |
+| Jedna návštěva | jedna karta prohlížeče (sessionStorage, náhodné ID); každý krok se za návštěvu počítá jednou |
+| Osobní údaje | žádné: bez jmen, e-mailů, IP a cookies; události nejsou propojené s rezervacemi |
+| Projektor | `/zive` (běh `blok5`), `/zive?r=…` jiný běh, `?qr=1` začne velkými QR, `?tema=tmavy` tmavé barvy; obnovuje se každé 2 s |
+| Kdo vede | nejvíc rezervací, při shodě vyšší konverze (rezervace / návštěvy); u konverze je vidět 95% interval, protože vzorek je malý |
+
 ## Kritéria přijetí
 - [ ] Na mobilu (šířka 390 px) je mřížka časů × 3 kurty pro vybraný den bez vodorovného posouvání.
 - [ ] Jde přepnout na každý ze 7 dní.
@@ -43,6 +58,8 @@ Jedna tabulka `kurtik_bookings` v Supabase: kurt (1–3), datum, čas začátku,
 - [ ] Rezervace se uloží do tabulky `kurtik_bookings` v Supabase.
 - [ ] Bez klíčů k Supabase aplikace běží v ukázkovém režimu a nespadne.
 - [ ] Data, časy a ceny jsou v českém formátu a v pražském čase, i na serveru v UTC.
+- [ ] Odkaz `/?k=tiktok&r=test-1` a projití rezervace přidá v `/zive?r=test-1` u TikToku 1 ve všech čtyřech krocích; obnovení stránky nic nepřidá.
+- [ ] Měření nikdy nezablokuje rezervaci, ani když `/api/udalost` selže.
 - [ ] `npm run build` projde bez chyb.
 
 ## Mimo rozsah (teď ne)

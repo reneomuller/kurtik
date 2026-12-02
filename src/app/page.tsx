@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { DayPicker } from "@/components/day-picker";
+import { PadelDoor } from "@/components/padel-door";
 import { SlotGrid, type GridTime } from "@/components/slot-grid";
+import { TrackStep } from "@/components/track-step";
 import { getTakenSlotsForDays } from "@/lib/bookings";
 import {
   CLOSING_HOUR,
@@ -32,9 +34,11 @@ export default function Home({ searchParams }: PageProps<"/">) {
     <>
       <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Rezervujte si kurt</h1>
       <p className="mt-1 text-muted">Vyberte den, pak volný čas na jednom ze tří kurtů.</p>
+      <TrackStep step="navsteva" />
       <Suspense fallback={<p className="mt-6 text-muted">Načítáme termíny…</p>}>
         <SlotPicker searchParams={searchParams} />
       </Suspense>
+      <PadelDoor />
     </>
   );
 }

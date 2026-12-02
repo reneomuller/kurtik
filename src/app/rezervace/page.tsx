@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { BookingForm } from "@/components/booking-form";
 import { SlotSummary } from "@/components/slot-summary";
+import { TrackStep } from "@/components/track-step";
 import { DAYS_AHEAD } from "@/lib/config";
 import { parseSlot } from "@/lib/slot";
 import { getPragueNow, isBookableSlot } from "@/lib/time";
@@ -44,6 +45,7 @@ async function BookingContent({ searchParams }: { searchParams: SearchParams }) 
 
   return (
     <div className="mx-auto max-w-[640px] lg:max-w-none">
+      <TrackStep step="formular" />
       <Link
         href={`/?den=${slot.date}`}
         className="-ml-1 inline-flex min-h-11 items-center gap-1 rounded-lg px-1 font-semibold text-green-mid hover:text-green-dark hover:underline"

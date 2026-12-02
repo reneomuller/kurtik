@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { PadelDoor } from "@/components/padel-door";
 import { SlotSummary } from "@/components/slot-summary";
+import { TrackStep } from "@/components/track-step";
 import { getPrice } from "@/lib/config";
 import { formatPrice } from "@/lib/format";
 import { parseSlot, slotQuery } from "@/lib/slot";
@@ -25,6 +27,7 @@ async function Confirmation({ searchParams }: { searchParams: SearchParams }) {
 
   return (
     <div className="mx-auto max-w-[560px]">
+      <TrackStep step="rezervace" />
       <div className="flex flex-col items-center text-center">
         <span
           aria-hidden="true"
@@ -57,6 +60,7 @@ async function Confirmation({ searchParams }: { searchParams: SearchParams }) {
       >
         Rezervovat další termín
       </Link>
+      <PadelDoor />
     </div>
   );
 }

@@ -1,0 +1,603 @@
+/* Blok 5 projector page /zive. Same tokens as the Blok 4/5 class materials, not the club's tennis look.
+   Plain global CSS with a zive- prefix: next.config.ts sends every *.css file through Tailwind as global CSS. */
+
+.zive-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: auto;
+  background: #f2f5f1;
+  font-family: var(--font-body), "IBM Plex Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+.zive-loading {
+  padding: 48px 56px;
+  font-size: 28px;
+  color: #56645d;
+}
+
+.zive-board {
+  --ground: #f2f5f1;
+  --surface: #ffffff;
+  --sunk: #e8eee8;
+  --ink: #15211b;
+  --muted: #56645d;
+  --rule: #d5ded7;
+  --accent: #1d6a4b;
+  --accent-ink: #ffffff;
+  --accent-soft: #ddeee5;
+  --warn-bg: #fbf0e1;
+  --warn-ink: #7e4610;
+  --neg: #b33e2a;
+  --display: var(--font-display), "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --mono: var(--font-mono), "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 30px 56px 20px;
+  background: var(--ground);
+  color: var(--ink);
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.zive-board[data-theme="dark"] {
+  --ground: #0d1310;
+  --surface: #151e19;
+  --sunk: #1b2620;
+  --ink: #e5ece7;
+  --muted: #9aa9a1;
+  --rule: #2a3630;
+  --accent: #5cc197;
+  --accent-ink: #0d1310;
+  --accent-soft: #1a3027;
+  --warn-bg: #2d2416;
+  --warn-ink: #f0c58f;
+  --neg: #ee8a73;
+}
+
+/* Header */
+.zive-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.zive-kicker,
+.zive-card-kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.zive-headline {
+  margin: 6px 0 0;
+  font-family: var(--display);
+  font-size: 66px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.zive-subline {
+  margin: 8px 0 0;
+  font-size: 27px;
+  color: var(--muted);
+}
+
+.zive-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.zive-pill,
+.zive-pill-warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 22px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.zive-pill-warn {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.zive-dot,
+.zive-dot-warn {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: zive-pulse 1.6s ease-in-out infinite;
+}
+
+.zive-dot-warn {
+  background: var(--warn-ink);
+}
+
+.zive-totals {
+  margin: 0;
+  font-size: 30px;
+}
+
+.zive-totals strong {
+  font-family: var(--display);
+  font-weight: 800;
+}
+
+.zive-run-label {
+  margin: 0;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.zive-run-label code {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.zive-demo {
+  color: var(--warn-ink);
+}
+
+/* Main area: funnel + cards on the left, QR codes on the right */
+.zive-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 470px;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.zive-left {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.zive-funnel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  padding: 10px 18px 14px;
+  overflow-x: auto;
+}
+
+.zive-funnel-head,
+.zive-row,
+.zive-row-leader {
+  display: grid;
+  grid-template-columns: 300px repeat(4, minmax(150px, 1fr)) 200px;
+  column-gap: 26px;
+  align-items: center;
+  min-width: 1150px;
+}
+
+.zive-funnel-head {
+  align-items: end;
+  padding: 10px 14px 12px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.zive-funnel-head small {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: var(--sunk);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 15px;
+}
+
+.zive-row,
+.zive-row-leader {
+  padding: 13px 14px;
+  border-top: 1px solid var(--rule);
+  border-radius: 16px;
+}
+
+.zive-row-leader {
+  border-top-color: transparent;
+  background: var(--accent-soft);
+  box-shadow: inset 6px 0 0 var(--accent);
+}
+
+.zive-row-leader + .zive-row {
+  border-top-color: transparent;
+}
+
+.zive-channel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 2px;
+}
+
+.zive-channel-name {
+  flex-basis: 100%;
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.zive-channel-code {
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.zive-badge {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.zive-cell,
+.zive-conversion {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.zive-number,
+.zive-conversion-value {
+  font-family: var(--display);
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: zive-pop 700ms ease-out;
+}
+
+.zive-track {
+  display: block;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--sunk);
+  overflow: hidden;
+}
+
+.zive-bar {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent);
+  transition: width 600ms ease;
+}
+
+.zive-share {
+  font-size: 18px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Cards under the funnel */
+.zive-cards {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 22px;
+}
+
+.zive-card,
+.zive-card-warn {
+  padding: 16px 24px 16px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.zive-card-warn {
+  background: var(--warn-bg);
+  border-color: transparent;
+  color: var(--warn-ink);
+}
+
+.zive-card-warn .zive-card-kicker {
+  color: var(--warn-ink);
+}
+
+.zive-card-value {
+  margin: 6px 0 0;
+  font-family: var(--display);
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.zive-card-value span {
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.zive-card-text {
+  margin: 8px 0 0;
+  font-size: 23px;
+  line-height: 1.35;
+}
+
+.zive-card-note {
+  margin: 8px 0 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.zive-card-warn .zive-card-note {
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* QR column */
+.zive-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.zive-side-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.zive-qr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.zive-qr-card,
+.zive-qr-big-card {
+  margin: 0;
+  padding: 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #d5ded7;
+  color: #15211b;
+  text-align: center;
+}
+
+.zive-qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.zive-qr-name {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.zive-hint {
+  margin: 0;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.zive-hint code {
+  font-family: var(--mono);
+  font-size: 17px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.zive-qr-toggle {
+  align-self: flex-start;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zive-board kbd {
+  padding: 1px 8px;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  font-family: var(--mono);
+  font-size: 16px;
+}
+
+/* Footer */
+.zive-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.zive-run-picker select {
+  margin-left: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 17px;
+}
+
+/* Big QR codes for the scanning minute */
+.zive-qr-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 40px;
+  background: var(--ground);
+  overflow: auto;
+}
+
+.zive-overlay-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 72px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.zive-qr-overlay-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 400px));
+  justify-content: center;
+  gap: 32px;
+  width: 100%;
+}
+
+.zive-qr-big-card {
+  padding: 22px;
+  border-radius: 24px;
+}
+
+.zive-qr-big-name {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--display);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.zive-qr-link {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 16px;
+  color: #56645d;
+  overflow-wrap: anywhere;
+}
+
+.zive-qr-overlay .zive-qr-toggle {
+  align-self: center;
+  margin-top: 0;
+}
+
+@keyframes zive-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes zive-pop {
+  from {
+    color: var(--accent);
+    transform: translateY(-4px);
+  }
+  to {
+    color: inherit;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zive-dot,
+  .zive-dot-warn,
+  .zive-number,
+  .zive-conversion-value {
+    animation: none;
+  }
+  .zive-bar {
+    transition: none;
+  }
+}
+
+/* Not a phone page, but it must not break on a laptop or a phone. */
+@media (max-width: 1400px) {
+  .zive-board {
+    padding: 24px 20px;
+  }
+  .zive-headline {
+    font-size: 52px;
+  }
+  .zive-main,
+  .zive-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .zive-qr-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .zive-top,
+  .zive-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .zive-status {
+    align-items: flex-start;
+    text-align: left;
+    white-space: normal;
+  }
+  .zive-headline {
+    font-size: 40px;
+  }
+  .zive-subline {
+    font-size: 20px;
+  }
+}

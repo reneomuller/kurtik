@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { slotQuery } from "@/lib/slot";
+import { track } from "@/lib/tracking";
 
 // All labels are formatted on the server, so server and browser render the same text.
 export type GridTime = {
@@ -61,6 +62,8 @@ export function SlotGrid({
       : null;
 
   function toggle(court: number, time: string) {
+    const isCurrent = selection?.court === court && selection.time === time;
+    if (!isCurrent) track("vyber_terminu");
     setSelection((current) =>
       current?.court === court && current.time === time ? null : { court, time },
     );

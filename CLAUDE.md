@@ -14,7 +14,11 @@ Rezervace tenisových kurtů pro smyšlený klub TK Míčkovice. **Co stavíme a
 - `src/lib/config.ts`: klub, kurty, provozní doba, délka termínu, ceny (jediné místo s těmito čísly)
 - `src/lib/time.ts`: dnešní datum a čas v Praze, seznam dní a časů
 - `src/lib/format.ts`: české formáty data, času a ceny
-- `src/lib/bookings.ts`: jediné místo, které mluví s databází nebo s ukázkovými daty
+- `src/lib/bookings.ts`: jediné místo, které mluví s databází nebo s ukázkovými daty o rezervacích
+- `src/lib/channels.ts`: kanály pokusu z Bloku 5 (jediné místo se seznamem kanálů a kroků trychtýře)
+- `src/lib/tracking.ts`: v prohlížeči si pamatuje kanál z odkazu a posílá kroky na `/api/udalost`
+- `src/lib/events.ts`: jediné místo, které mluví s databází o událostech (kroky a součty pro `/zive`)
+- `src/app/zive/`: stránka pro projektor se závodem kanálů
 - `supabase/`: SQL pro databázi
 
 ## Jazyk a formáty
@@ -33,9 +37,10 @@ Rezervace tenisových kurtů pro smyšlený klub TK Míčkovice. **Co stavíme a
 - Proměnné prostředí:
   - `NEXT_PUBLIC_SUPABASE_URL` a `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` jsou veřejné a smí do prohlížeče.
   - `ADMIN_PIN` je tajný, jen pro server, nikdy s předponou `NEXT_PUBLIC_`.
-  - Secret key Supabase aplikace nemá: projekt Supabase je sdílený s jinými aplikacemi. Sahej jen na tabulku `kurtik_bookings` a funkci `kurtik_taken_slots()`, nic jiného v databázi neměň.
-- **Ukázkový režim:** když chybí `NEXT_PUBLIC_SUPABASE_URL` nebo `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `bookings.ts` použije ukázková data v paměti a stránka ukáže lištu „Ukázkový režim: rezervace se neukládají.“ Build ani stránka kvůli chybějícím klíčům nesmí spadnout.
+  - Secret key Supabase aplikace nemá: projekt Supabase je sdílený s jinými aplikacemi. Sahej jen na tabulky `kurtik_bookings` a `kurtik_events` a funkce `kurtik_taken_slots()`, `kurtik_funnel()` a `kurtik_funnel_runs()`, nic jiného v databázi neměň.
+- **Ukázkový režim:** když chybí `NEXT_PUBLIC_SUPABASE_URL` nebo `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `bookings.ts` i `events.ts` použijí ukázková data v paměti a stránka ukáže lištu „Ukázkový režim: rezervace se neukládají.“ Build ani stránka kvůli chybějícím klíčům nesmí spadnout.
 - Anonymní návštěvník smí do `kurtik_bookings` jen vkládat. Obsazené termíny čti přes `supabase.rpc('kurtik_taken_slots')`. Po `insert` nevolej `.select()`, tabulku číst nesmí. Databáze vrací čas jako `'18:00:00'`, porovnávej prvních 5 znaků.
+- **Měření kanálů (Blok 5):** kroky posílá jen `track()` ze `src/lib/tracking.ts`, nikdy jméno, e-mail, telefon ani nic z formuláře. `kurtik_events` smí veřejnost jen vkládat; součty čti přes `supabase.rpc('kurtik_funnel', { p_run })`. Nový kanál = nový řádek v `CHANNELS` v `src/lib/channels.ts`; databázi kvůli tomu neměň.
 - Klíče nikdy do kódu, do gitu, do logů ani do odpovědí. `.env.local` je v `.gitignore`. Vzor proměnných je v `.env.example` (bez hodnot).
 
 ## Pracovní pravidla

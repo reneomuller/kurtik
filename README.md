@@ -50,6 +50,15 @@ Při přípravě vznikla **jedna** skutečná rezervace, aby se ověřilo uklád
 
 Ten termín je proto v aplikaci „Obsazeno“. Můžete ho nechat (studentům nevadí), nebo smazat: Supabase → Table Editor → `kurtik_bookings` → zaškrtnout řádek → Delete.
 
+## Blok 5: závod kanálů (3. 12. 2026)
+Kurtík měří, odkud hráči přišli a jak daleko došli: návštěva → výběr termínu → formulář → rezervace.
+
+- Projektor: **https://kurtik.vercel.app/zive** (běh `blok5`), zkouška: `/zive?r=test-…`
+- Odkazy kanálů (QR jsou přímo na `/zive`): `https://kurtik.vercel.app/?k=tiktok&r=blok5`, `…?k=instagram&r=blok5`, `…?k=plakat&r=blok5`, `…?k=kamarad&r=blok5`
+- Data: tabulka `public.kurtik_events` (běh, kanál, náhodné ID návštěvy, krok, čas). Veřejnost smí jen vkládat; projektor čte jen součty přes funkci `public.kurtik_funnel(p_run)`. Popis a práva jsou v `supabase/blok5-kanaly.sql` (v projektu už je, znovu nespouštět).
+- Nový kanál: jeden řádek v `src/lib/channels.ts` (`CHANNELS`), push, a na `/zive` je jeho QR.
+- Zkoušky a hodina se nemíchají díky běhu `r=`. Po hodině nic mazat nemusíte (žádné osobní údaje). Když chcete zkoušky uklidit, SQL Editor: `delete from public.kurtik_events where run like 'test-%';`
+
 ## Pro projektor a po hodině
 Na plátno jen dotaz bez e-mailů (SQL Editor, uložený dotaz):
 
