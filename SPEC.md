@@ -36,7 +36,7 @@ Jedna tabulka `kurtik_bookings` v Supabase: kurt (1–3), datum, čas začátku,
 | Dvě rezervace na stejný termín | platí rezervace, která přišla první; druhý hráč uvidí „Tento termín si právě zarezervoval někdo jiný. Vyberte si prosím jiný.“ a tlačítko „Zpět na výběr termínů“ (rozhodla třída v kroku P3) |
 
 ## Blok 5: odkud hráči přišli (měření kanálů)
-Otázka pro hodinu 3. 12. 2026: který kanál přivede hráče, kteří si opravdu zarezervují? Třída se rozdělí po řadách na kanály, každý otevře Kurtík přes QR svého kanálu a na projektoru běží trychtýř po kanálech.
+Otázka pro hodinu 3. 12. 2026: který kanál přivede hráče, kteří si opravdu zarezervují? Třída se rozdělí na tři části (levá, střed, pravá), každá část je jeden kanál; každý otevře Kurtík přes QR svého kanálu a na projektoru běží trychtýř po kanálech.
 
 | Téma | Rozhodnutí |
 |---|---|

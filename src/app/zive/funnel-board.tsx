@@ -205,7 +205,7 @@ export function FunnelBoard({
   const maxVisits = Math.max(1, ...shown.map((channel) => channel.steps.navsteva));
 
   let headline = "Naskenujte QR svého kanálu";
-  let subline = "Každá řada třídy má jeden kanál. Otevřete Kurtík a zarezervujte si kurt.";
+  let subline = "Každá část třídy má jeden kanál. Otevřete Kurtík a zarezervujte si kurt.";
   if (leader) {
     headline = `Vede ${leader.name}`;
     subline = `Konverze ${percent(leader.conversion ?? 0)}: ${bookings(leader.steps.rezervace)} na ${visitsAfterNa(leader.steps.navsteva)}.`;
