@@ -44,10 +44,10 @@ Otázka pro hodinu 3. 12. 2026: který kanál přivede hráče, kteří si oprav
 | Kanály s QR | TikTok (`tiktok`), Instagram (`instagram`), Plakát v klubu (`plakat`), Doporučení od kamaráda (`kamarad`); seznam je v `src/lib/channels.ts` |
 | Bez kanálu v odkazu | kanál `primo` a běh `web`, takže náhodní návštěvníci se s hodinou nemíchají |
 | Kroky trychtýře | `navsteva` (úvodní stránka), `vyber_terminu` (klepnutí na volný termín), `formular` (stránka s formulářem), `rezervace` (potvrzení) |
-| Falešné dveře | tlačítko „Chcete Kurtík i na padel? 👉 Dejte vědět“ na úvodní stránce a na potvrzení; jen započítá `zajem_padel` a odpoví „Děkujeme, zatím zjišťujeme zájem…“ |
+| Falešné dveře | tlačítko „Chcete Kurtík i na padel? 👉 Dejte vědět“ na úvodní stránce a na potvrzení; jen započítá `zajem_padel` a poctivě odpoví „Děkujeme. Padel zatím nenabízíme, teprve zjišťujeme zájem…“; na `/zive` je zájem vidět po kanálech |
 | Jedna návštěva | jedna karta prohlížeče (sessionStorage, náhodné ID); každý krok se za návštěvu počítá jednou |
 | Osobní údaje | žádné: bez jmen, e-mailů, IP a cookies; události nejsou propojené s rezervacemi |
-| Projektor | `/zive` (běh `blok5`), `/zive?r=…` jiný běh, `?qr=1` začne velkými QR, `?tema=tmavy` tmavé barvy; obnovuje se každé 2 s |
+| Projektor | `/zive` (běh `blok5`), `/zive?r=…` jiný běh, `?qr=1` začne velkými QR, `?tema=tmavy` tmavé barvy, `?kanaly=tiktok,instagram,plakat` jen vybrané kanály; obnovuje se každé 2 s |
 | Kdo vede | nejvíc rezervací, při shodě vyšší konverze (rezervace / návštěvy); u konverze je vidět 95% interval, protože vzorek je malý |
 
 ## Kritéria přijetí

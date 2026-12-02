@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  CHANNELS,
   FUNNEL_STEPS,
   INTEREST_STEP,
   channelName,
@@ -84,8 +83,8 @@ function wilson(successes: number, trials: number): [number, number] | null {
   return [Math.max(0, center - half), Math.min(1, center + half)];
 }
 
-function buildStats(rows: FunnelResponse["rows"]): ChannelStats[] {
-  const ids: string[] = CHANNELS.map((channel) => channel.id);
+function buildStats(rows: FunnelResponse["rows"], channelIds: string[]): ChannelStats[] {
+  const ids = [...channelIds];
   for (const row of rows) if (!ids.includes(row.channel)) ids.push(row.channel);
 
   return ids.map((id) => {
@@ -172,9 +171,13 @@ export function FunnelBoard({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const stats = buildStats(data?.rows ?? []);
+  // Channels with a QR code always have a row; any other channel only once it has visitors.
+  const stats = buildStats(
+    data?.rows ?? [],
+    channels.map((channel) => channel.id),
+  );
   const shown = stats.filter(
-    (channel) => CHANNELS.some((known) => known.id === channel.id) || channel.steps.navsteva > 0,
+    (channel) => channels.some((known) => known.id === channel.id) || channel.steps.navsteva > 0,
   );
   const { leader, tied } = findLeader(shown);
   const totalVisits = shown.reduce((sum, channel) => sum + channel.steps.navsteva, 0);
@@ -366,9 +369,11 @@ export function FunnelBoard({
           Běh{" "}
           <select
             value={run}
-            onChange={(event) =>
-              router.push(`/zive?r=${encodeURIComponent(event.target.value)}${dark ? "&tema=tmavy" : ""}`)
-            }
+            onChange={(event) => {
+              const params = new URLSearchParams(window.location.search);
+              params.set("r", event.target.value);
+              router.push(`/zive?${params}`);
+            }}
           >
             {runOptions.map((item) => (
               <option key={item.run} value={item.run}>
