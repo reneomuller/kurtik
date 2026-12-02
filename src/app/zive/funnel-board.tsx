@@ -208,7 +208,11 @@ export function FunnelBoard({
     : [{ run, sessions: 0, lastEvent: "" }, ...runs];
 
   return (
-    <div className="zive-board" data-theme={dark ? "dark" : "light"}>
+    <div
+      className="zive-board"
+      data-theme={dark ? "dark" : "light"}
+      data-size={shown.length > 4 ? "many" : undefined}
+    >
       <header className="zive-top">
         <div>
           <p className="zive-kicker">Kurtík · závod kanálů</p>
@@ -378,7 +382,10 @@ export function FunnelBoard({
       {bigQr && (
         <div className="zive-qr-overlay" role="dialog" aria-label="QR kódy kanálů">
           <h2 className="zive-overlay-title">Naskenujte QR svého kanálu</h2>
-          <div className="zive-qr-overlay-grid">
+          <div
+            className="zive-qr-overlay-grid"
+            style={{ gridTemplateColumns: `repeat(${channels.length}, minmax(0, 380px))` }}
+          >
             {channels.map((channel) => (
               <figure key={channel.id} className="zive-qr-big-card">
                 <div className="zive-qr" dangerouslySetInnerHTML={{ __html: channel.svg }} />

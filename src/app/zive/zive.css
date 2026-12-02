@@ -523,7 +523,6 @@
 
 .zive-qr-overlay-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 400px));
   justify-content: center;
   gap: 32px;
   width: 100%;
@@ -555,6 +554,39 @@
 .zive-qr-overlay .zive-qr-toggle {
   align-self: center;
   margin-top: 0;
+}
+
+/* More than four channels (e.g. after adding LinkedIn live): tighter rows, three QR codes per row. */
+.zive-board[data-size="many"] .zive-row,
+.zive-board[data-size="many"] .zive-row-leader {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.zive-board[data-size="many"] .zive-number,
+.zive-board[data-size="many"] .zive-conversion-value {
+  font-size: 40px;
+}
+
+.zive-board[data-size="many"] .zive-interest-value {
+  font-size: 32px;
+}
+
+.zive-board[data-size="many"] .zive-channel-name {
+  font-size: 26px;
+}
+
+.zive-board[data-size="many"] .zive-qr-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.zive-board[data-size="many"] .zive-qr-card {
+  padding: 8px;
+}
+
+.zive-board[data-size="many"] .zive-qr-name {
+  font-size: 17px;
 }
 
 @keyframes zive-pulse {
